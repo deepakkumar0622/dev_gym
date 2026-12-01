@@ -1,4 +1,5 @@
 import { RoadmapDay } from "../types/lesson";
+import { getDay } from "./lessons";
 
 export const phases = ["Programming Foundations", "Problem-Solving Fundamentals", "JavaScript", "React", "Backend Development", "DSA", "Interview Preparation"];
 const rows: [number, number, string][] = [
@@ -14,4 +15,4 @@ const rows: [number, number, string][] = [
   [6, 23, "Backend, Java, and SQL interviews"], [6, 24, "Project explanation and technical mock interview"],
   [6, 25, "HR interview and complete mock interview"]
 ];
-export const roadmap: RoadmapDay[] = rows.map(([p, day, title]) => ({ day, title, phase: phases[p], available: day === 1 }));
+export const roadmap: RoadmapDay[] = rows.map(([p, day, title]) => ({ day, title, phase: phases[p], available: !!getDay(day) }));

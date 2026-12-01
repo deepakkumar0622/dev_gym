@@ -1,18 +1,18 @@
 import { useProgress } from "../../hooks/useProgress";
-import { day1Lessons } from "../../data/day1Lessons";
+import { allLessons } from "../../data/lessons";
 import { Stat } from "../../components/layout/Bits";
 import { Link } from "react-router-dom";
 
 export default function ProgressPage() {
   const { progress, todayMinutes, reset } = useProgress();
   const acc = progress.attempts ? Math.round((progress.correct / progress.attempts) * 100) : 0;
-  const weak = day1Lessons.filter((l) => l.exercises.some((e) => progress.weakExercises.includes(e.id)));
+  const weak = allLessons.filter((l) => l.exercises.some((e) => progress.weakExercises.includes(e.id)));
 
   return (
     <div className="space-y-5">
       <h1 className="text-2xl font-semibold">Progress</h1>
       <div className="grid grid-cols-2 gap-3">
-        <Stat label="Lessons completed" value={`${progress.completedLessons.length}/${day1Lessons.length}`} />
+        <Stat label="Lessons completed" value={`${progress.completedLessons.length}/${allLessons.length}`} />
         <Stat label="Exercises solved" value={progress.completedExercises.length} />
         <Stat label="Accuracy" value={`${acc}%`} />
         <Stat label="Learning today" value={`${todayMinutes} min`} />

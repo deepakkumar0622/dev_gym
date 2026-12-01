@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { day1Lessons } from "../../data/day1Lessons";
+import { allLessons, getDay } from "../../data/lessons";
 import { useProgress } from "../../hooks/useProgress";
 import { Code } from "../../components/layout/Bits";
 import ExerciseCard from "./ExerciseCard";
@@ -17,18 +17,19 @@ export default function LessonView() {
   const { id } = useParams();
   const nav = useNavigate();
   const { progress, completeLesson } = useProgress();
-  const idx = day1Lessons.findIndex((l) => l.id === id);
-  const lesson = day1Lessons[idx];
+  const lesson = allLessons.find((l) => l.id === id);
+  const siblings = lesson ? getDay(lesson.day)!.lessons : [];
+  const idx = siblings.findIndex((l) => l.id === id);
 
   if (!lesson) return <div className="card">Lesson not found. <Link className="text-accent" to="/learn">Back to lessons</Link></div>;
 
   const allSolved = lesson.exercises.every((e) => progress.completedExercises.includes(e.id));
   const done = progress.completedLessons.includes(lesson.id);
-  const nextLesson = day1Lessons[idx + 1];
+  const nextLesson = siblings[idx + 1];
 
   return (
     <article className="space-y-6 leading-relaxed">
-      <Link to="/learn" className="inline-flex items-center gap-1 text-sm text-mute"><ArrowLeft size={16} />Day 1 lessons</Link>
+      <Link to={`/learn?day=${lesson.day}`} className="inline-flex items-center gap-1 text-sm text-mute"><ArrowLeft size={16} />Day {lesson.day} lessons</Link>
       <header>
         <h1 className="text-2xl font-semibold">Lesson {idx + 1}: {lesson.title}</h1>
         <p className="text-mute">{lesson.description}</p>

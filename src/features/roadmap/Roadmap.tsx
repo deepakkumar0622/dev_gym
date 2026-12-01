@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import { roadmap, phases } from "../../data/roadmap";
 import { useProgress } from "../../hooks/useProgress";
+import { currentDay } from "../../data/lessons";
 
 export default function Roadmap() {
   const { progress } = useProgress();
@@ -17,13 +18,13 @@ export default function Roadmap() {
                 <>
                   <span className="w-14 shrink-0 text-sm text-mute">Day {d.day}</span>
                   <span className="flex-1">{d.title}</span>
-                  {d.available ? <span className="text-xs text-good">{progress.currentDay === d.day ? "Current" : "Open"}</span> : <Lock size={16} className="text-mute" aria-label="Coming soon" />}
+                  {d.available ? <span className="text-xs text-good">{currentDay(progress.completedLessons) === d.day ? "Current" : "Open"}</span> : <Lock size={16} className="text-mute" aria-label="Coming soon" />}
                 </>
               );
               return (
                 <li key={d.day}>
                   {d.available
-                    ? <Link to="/learn" className="card flex items-center gap-2">{inner}</Link>
+                    ? <Link to={`/learn?day=${d.day}`} className="card flex items-center gap-2">{inner}</Link>
                     : <div className="card flex items-center gap-2 opacity-60">{inner}</div>}
                 </li>
               );

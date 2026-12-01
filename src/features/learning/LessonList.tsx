@@ -1,18 +1,29 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { CheckCircle2, ChevronRight } from "lucide-react";
-import { day1Lessons, day1Title } from "../../data/day1Lessons";
+import { days, getDay, currentDay } from "../../data/lessons";
 import { useProgress } from "../../hooks/useProgress";
 
 export default function LessonList() {
   const { progress } = useProgress();
+  const [params, setParams] = useSearchParams();
+  const requested = Number(params.get("day"));
+  const dayNo = getDay(requested) ? requested : currentDay(progress.completedLessons);
+  const day = getDay(dayNo)!;
+
   return (
     <div className="space-y-4">
+      <div className="flex gap-2 overflow-x-auto" role="tablist">
+        {days.map((d) => (
+          <button key={d.day} role="tab" aria-selected={d.day === dayNo} onClick={() => setParams({ day: String(d.day) })}
+            className={`shrink-0 rounded-lg border px-4 py-2 ${d.day === dayNo ? "border-accent text-accent" : "border-edge text-mute"}`}>Day {d.day}</button>
+        ))}
+      </div>
       <header>
-        <h1 className="text-2xl font-semibold">Day 1: {day1Title}</h1>
-        <p className="text-mute">Five guided lessons. Explanation first, then practice.</p>
+        <h1 className="text-2xl font-semibold">Day {day.day}: {day.title}</h1>
+        <p className="text-mute">{day.lessons.length} guided lessons. Explanation first, then practice.</p>
       </header>
       <ul className="space-y-3">
-        {day1Lessons.map((l, i) => {
+        {day.lessons.map((l, i) => {
           const done = progress.completedLessons.includes(l.id);
           return (
             <li key={l.id}>
