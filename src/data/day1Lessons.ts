@@ -1,7 +1,6 @@
 import { Lesson } from "../types/lesson";
 
 export const day1Title = "Think Like a Programmer";
-
 export const day1Lessons: Lesson[] = [
   {
     id: "d1-l1", day: 1, title: "Input, Process, Output", durationMinutes: 45,
