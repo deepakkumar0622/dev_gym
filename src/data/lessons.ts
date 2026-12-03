@@ -1,12 +1,14 @@
 import { Lesson } from "../types/lesson";
 import { day1Lessons, day1Title } from "./day1Lessons";
 import { day2Lessons, day2Title } from "./day2Lessons";
+import { day3Lessons, day3Title } from "./day3Lessons";
 
 export interface DayContent { day: number; title: string; lessons: Lesson[] }
 
 export const days: DayContent[] = [
   { day: 1, title: day1Title, lessons: day1Lessons },
-  { day: 2, title: day2Title, lessons: day2Lessons }
+  { day: 2, title: day2Title, lessons: day2Lessons },
+  { day: 3, title: day3Title, lessons: day3Lessons }
 ];
 export const allLessons = days.flatMap((d) => d.lessons);
 export const getDay = (n: number) => days.find((d) => d.day === n);
